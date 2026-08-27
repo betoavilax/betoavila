@@ -1,0 +1,24 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+---
+
+<section id="work" class="relative py-24 px-6 md:px-10">
+	<div class="flex items-baseline justify-between mb-4">
+		<span class="font-mono text-xs tracking-widest uppercase text-signal">02 — Selected Work</span>
+		<span class="font-mono text-xs tracking-widest uppercase text-paper/40">{projects.length} projects</span>
+	</div>
+	<div>
+		{projects.map((project, index) => (
+			<ProjectCard
+				title={project.title}
+				role={project.role}
+				year={project.year}
+				tags={project.tags}
+				summary={project.summary}
+				image={project.image}
+				index={index}
+			/>
+		))}
+	</div>
+</section>

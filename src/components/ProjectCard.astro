@@ -1,0 +1,39 @@
+---
+interface Props {
+	title: string;
+	role: string;
+	year: string;
+	tags: string[];
+	summary: string;
+	image: string;
+	index: number;
+}
+
+const { title, role, year, tags, summary, image, index } = Astro.props;
+---
+
+<article class="project-card group relative border-t border-line py-10 md:py-14 grid md:grid-cols-12 gap-6 items-center">
+	<span class="md:col-span-1 font-mono text-xs text-paper/40 tabular">{String(index + 1).padStart(2, '0')}</span>
+	<div class="md:col-span-4">
+		<h3 class="text-3xl md:text-5xl font-bold uppercase tracking-tight group-hover:text-signal transition-colors">
+			{title}
+		</h3>
+		<p class="font-mono text-xs uppercase tracking-widest text-paper/50 mt-2">{role} — {year}</p>
+	</div>
+	<div class="md:col-span-3 flex flex-wrap gap-2">
+		{tags.map((tag) => (
+			<span class="font-mono text-[10px] uppercase tracking-widest border border-line px-2 py-1 rounded-full text-paper/60">
+				{tag}
+			</span>
+		))}
+	</div>
+	<p class="md:col-span-3 text-paper/60 text-sm">{summary}</p>
+	<div class="md:col-span-1 overflow-hidden rounded-md aspect-video md:aspect-square">
+		<img
+			src={image}
+			alt={title}
+			loading="lazy"
+			class="h-full w-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-105 group-hover:scale-110"
+		/>
+	</div>
+</article>
